@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_headers %}
+    <link rel="stylesheet" href="{% static 'home/css/style.css' %}">
+{% endblock %}
+{% block content %}
+        <h1>Enrollment</h1>
+
+    <a href="{% url 'enrollment:course_list' %}">course list</a><br>
+    <a href="{% url 'enrollment:enroll_list' %}">enroll list</a><br>
+
+
+
+
+{% endblock %}

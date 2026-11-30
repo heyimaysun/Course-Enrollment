@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_headers %}
+    <link rel="stylesheet" href="{% static 'home/css/style.css' %}">
+{% endblock %}
+{% block content %}
+
+
+<body>
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">course name</th>
+            <th scope="col">enroll in course</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for course in courses %}
+    <tr>
+        <th scope="row">{{ forloop.counter }}</th>
+        <td>{{ course.course }}</td>
+
+        <td><a href="{% url 'enrollment:enroll' course.id %}">enroll</a></td>
+
+    </tr>
+    {% endfor %}
+        <tr>
+        <td colspan="4"></td>
+
+
+    </tr>
+    </tbody>
+</table>
+
+</body>
+
+
+{% endblock %}

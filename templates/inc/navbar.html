@@ -1,0 +1,16 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+        <div class="navbar-nav">
+
+            {% if request.user.is_authenticated %}
+                <a class="nav-link active" href="{% url 'enrollment:home' %}">Home</a>
+                <a class="nav-link active" href="{% url 'enrollment:student_panel' %}">Student Panel</a>
+                <a class="nav-link active" href="{% url 'enrollment:enrollment' %}">Enrollment</a>
+                <a class="nav-link active" href="{% url 'account:user_logout' %}">Logout</a>
+            {% else %}
+               <a class="nav-link active" href="{% url 'account:user_register' %}">Register</a>
+               <a class="nav-link active" href="{% url 'account:user_login' %}">Login</a>
+            {% endif %}
+        </div>
+    </div>
+</nav>

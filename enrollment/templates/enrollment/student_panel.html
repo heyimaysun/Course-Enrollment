@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_headers %}
+    <link rel="stylesheet" href="{% static 'home/css/style.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<h5>Name: {{ student.name }}</h5>
+<h5>Semester: {{ student.semester }}</h5>
+<h5>Major: {{ student.major }}</h5>
+<h5>GPA: {{ student.gpa }}</h5>
+
+<h1>Selected Courses</h1>
+
+<!-- Current Semester Courses -->
+<h2>Current Semester Courses</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">Course Name</th>
+            <th scope="col">Professor</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for student_course in current_courses %}
+    <tr>
+        <th scope="row">{{ forloop.counter }}</th>
+        <td>{{ student_course.course.name }}</td>
+        <td>{% for prof in student_course.course.professor.all %}
+               {{ prof.name }}
+             {% endfor %}
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="3">No courses selected for the current semester.</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<!-- Past Semester Courses -->
+<h2>Past Semester Courses</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">Course Name</th>
+            <th scope="col">Professor</th>
+            <th scope="col">Semester</th>
+            <th scope="col">Year</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for student_course in past_courses %}
+    <tr>
+        <th scope="row">{{ forloop.counter }}</th>
+        <td>{{ student_course.course.name }}</td>
+        <td>{% for prof in student_course.course.professor.all %}
+               {{ prof.name }}
+             {% endfor %}
+        </td>
+        <td>{{ student_course.semester }}</td>
+        <td>{{ student_course.year }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5">No past courses available.</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
